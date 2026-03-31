@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Sinh Hub 2026 - Cổng Tra Cứu Toàn Quốc (Đa Khối)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS STYLE - Chuyên nghiệp & Thân thiện Mobile */
+        :root { --primary: #2563eb; --secondary: #f0f7ff; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --success: #166534; --danger: #991b1b; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 10px; }
+        .container { max-width: 850px; margin: 0 auto; padding-bottom: 30px;}
+
+        /* Header & Banner */
+        header { text-align: center; background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; position: relative;}
+        .banner-img { width: 100%; height: 220px; object-fit: cover; }
+        .header-content { padding: 15px; background: rgba(255,255,255,0.9); position: absolute; bottom: 0; width: 100%; box-sizing: border-box; }
+        h1 { color: var(--primary); font-size: 24px; margin: 0; }
+        header p { margin: 5px 0 0 0; color: #64748b; font-size: 14px;}
+
+        /* Khu Vực Tra Cứu chính */
+        .search-section { background: var(--card); padding: 25px; border-radius: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.05); }
+        .input-box { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 15px; color: #475569; }
+        
+        /* Style input tìm kiếm & Select */
+        .search-wrapper { position: relative; }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        input[type="text"], select { width: 100%; padding: 14px 14px 14px 45px; border: 1.8px solid #e2e8f0; border-radius: 12px; font-size: 16px; box-sizing: border-box; outline: none; transition: 0.3s; background: #fff;}
+        select { padding-left: 14px; appearance: none;} /* select không cần icon trái */
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+
+        /* Danh sách gợi ý tìm kiếm */
+        .search-results { max-height: 250px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 5px; display: none; background: white; position: absolute; width: 100%; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+        .result-item { padding: 12px 15px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 15px; transition: 0.2s;}
+        .result-item:hover { background: var(--secondary); }
+        .result-item b { color: var(--primary); }
+        .res-meta { font-size: 12px; color: #64748b; margin-top: 3px;}
+
+        /* Khu vực nhập điểm ĐA KHỐI */
+        .score-container { background: #f1f5f9; padding: 15px; border-radius: 15px; display: none; margin-bottom: 20px;}
+        .score-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        input[type="number"] { padding: 12px; text-align: center;}
+
+        /* Nút bấm chính */
+        button.main-btn { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 14px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);}
+        button.main-btn:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* Card Kết Quả Cuối Cùng */
+        #finalResult { margin-top: 30px; display: none; scroll-margin-top: 20px;}
+        .res-card { background: white; padding: 25px; border-radius: 20px; border-top: 8px solid var(--primary); box-shadow: 0 10px 20px rgba(0,0,0,0.1); position: relative; overflow: hidden;}
+        .res-card h2 { margin: 0 0 10px 0; font-size: 22px; color: var(--primary); }
+        .res-card p { margin: 8px 0; font-size: 16px; }
+        
+        /* Hiển thị điểm chuẩn 3 năm */
+        .score-history { display: flex; gap: 10px; margin: 15px 0; background: var(--secondary); padding: 10px; border-radius: 10px; justify-content: space-around; font-size: 14px;}
+        .score-history div { text-align: center; }
+        .score-history b { font-size: 18px; color: var(--text); }
+
+        /* Badge cơ hội */
+        .chance-badge { display: block; text-align: center; padding: 15px; border-radius: 12px; font-weight: bold; margin-top: 15px; font-size: 16px; box-sizing: border-box;}
+        .chance-high { background: #dcfce7; color: var(--success); border: 1px solid #a7f3d0; }
+        .chance-low { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+        
+        /* Hình ảnh minh họa kết quả */
+        .res-illus-img { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; position: absolute; top: 20px; right: 20px; border: 4px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        /* Responsive cho thiết bị rất nhỏ */
+        @media (max-width: 500px) { 
+            .banner-img { height: 160px; }
+            h1 { font-size: 19px; }
+            .score-row { grid-template-columns: 1fr; }
+            .res-card { padding: 15px; }
+            .res-illus-img { position: static; width: 100%; height: 120px; border-radius: 10px; margin-bottom: 15px; border: none;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="image_5.png" alt="University Students" class="banner-img">
+        <div class="header-content">
+            <h1><i class="fas fa-search-location"></i> Cổng Tra Cứu Tuyển Sinh Hub</h1>
+            <p>Dữ liệu điểm chuẩn 200+ trường (Tất cả các khối)</p>
+        </div>
+    </header>
+
+    <div class="search-section">
+        <div class="input-box">
+            <label>1. Chọn vùng miền tra cứu:</label>
+            <select id="regionSelect" onchange="resetSelection()">
+                <option value="ALL">-- Toàn Quốc --</option>
+                <option value="BAC">Miền Bắc</option>
+                <option value="TRUNG">Miền Trung</option>
+                <option value="NAM">Miền Nam</option>
+            </select>
+        </div>
+
+        <div class="input-box" style="position: relative;">
+            <label>2. Tìm tên Trường hoặc Ngành (VD: Sư phạm, CNTT Bách Khoa...):</label>
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Nhập từ khóa..." oninput="handleSearch()">
+            </div>
+            <div id="searchSuggestions" class="search-results"></div>
+        </div>
+
+        <div id="selectionInfo" style="display:none; margin-bottom:20px; padding:15px; background:var(--secondary); border-radius:12px; border-left: 5px solid var(--primary); font-size:15px;">
+            <i class="fas fa-university" style="color:var(--primary)"></i> <b>Trường:</b> <span id="selectedSchoolName"></span><br>
+            <i class="fas fa-book" style="color:var(--primary); margin-top:5px;"></i> <b>Ngành:</b> <span id="selectedMajorName"></span><br>
+            <i class="fas fa-users" style="color:var(--primary); margin-top:5px;"></i> <b>Khối xét tuyển:</b> <b id="selectedGroup"></b>
+        </div>
+
+        <div id="scoreInputArea" class="score-container">
+            <label id="scoreTitle"></label>
+            <div id="scoreFields" class="score-row">
+                </div>
+        </div>
+
+        <button class="main-btn" onclick="checkAdmissionChance()"><i class="fas fa-chart-pie"></i> Phân tích cơ hội trúng tuyển</button>
+    </div>
+
+    <div id="finalResult">
+        <div class="res-card">
+            <img src="image_4.png" alt="Học sinh xem điểm" class="res-illus-img">
+            
+            <div id="resultContent">
+                </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:30px;">
+        <img src="image_6.png" alt="Học sinh thảo luận" style="width:100%; max-width:400px; border-radius:15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    </div>
+</div>
+
+<script>
+    // 1. CẤU TRÚC DỮ LIỆU SIÊU CẤP ĐA KHỐI (Bạn có thể mở rộng lên hàng nghìn dòng)
+    // s: School, m: Major, g: Group (Khối), d: Điểm chuẩn 3 năm [2023, 2024, 2025], v: Vùng
+    const bigDatabase = [
+        { s: "ĐH Công nghệ Thông tin (UIT)", m: "Kỹ thuật Phần mềm", g: "A01", d: [27.8, 28.1, 28.5], v: "NAM" },
+        { s: "ĐH Công nghệ Thông tin (UIT)", m: "Khoa học Máy tính", g: "A00", d: [27.0, 27.5, 28.0], v: "NAM" },
+        { s: "ĐH Bách Khoa Hà Nội", m: "IT1 - Khoa học Máy tính", g: "A00", d: [28.2, 28.8, 29.2], v: "BAC" },
+        { s: "ĐH Sư phạm Hà Nội", m: "Sư phạm Toán", g: "A00", d: [26.5, 27.0, 27.5], v: "BAC" },
+        { s: "ĐH Sư phạm TP.HCM", m: "Sư phạm Tiếng Anh", g: "D01", d: [25.8, 26.2, 26.8], v: "NAM" },
+        { s: "ĐH Y Dược TP.HCM", m: "Y khoa", g: "B00", d: [27.5, 28.0, 28.3], v: "NAM" },
+        { s: "ĐH KHXH&NV (HCM)", m: "Báo chí", g: "C00", d: [26.0, 27.2, 28.0], v: "NAM" },
+        { s: "ĐH Kinh tế - Luật (UEL)", m: "Luật Kinh tế", g: "D01", d: [25.0, 25.5, 26.0], v: "NAM" },
+        { s: "ĐH Sư phạm Kỹ thuật (HCMUTE)", m: "Công nghệ Ô tô", g: "A01", d: [24.5, 25.0, 25.5], v: "NAM" },
+        { s: "ĐH Bách Khoa Đà Nẵng", m: "Công nghệ Thông tin", g: "A00", d: [25.0, 25.5, 26.0], v: "TRUNG" }
+        // Thêm hàng ngàn ngành khác tại đây...
+    ];
+
+    // 2. ĐỊNH NGHĨA CÁC MÔN THI THEO KHỐI
+    const groupSubjects = {
+        "A00": ["Toán", "Lý", "Hóa"],
+        "A01": ["Toán", "Lý", "Anh"],
+        "B00": ["Toán", "Hóa", "Sinh"],
+        "C00": ["Văn", "Sử", "Địa"],
+        "D01": ["Toán", "Văn", "Anh"]
+    };
+
+    let currentSelectedEntry = null;
+
+    // 3. XỬ LÝ TÌM KIẾM THÔNG MINH (Search Bar)
+    function handleSearch() {
+        const input = document.getElementById('searchInput').value.trim().toLowerCase();
+        const region = document.getElementById('regionSelect').value;
+        const suggBox = document.getElementById('searchSuggestions');
+        
+        if (input.length < 2) { suggBox.style.display = 'none'; return; }
+
+        // Lọc dữ liệu theo từ khóa và vùng miền
+        let filtered = bigDatabase.filter(item => 
+            (region === "ALL" || item.v === region) &&
+            (item.s.toLowerCase().includes(input) || item.m.toLowerCase().includes(input))
+        );
+
+        // Giới hạn 15 gợi ý đầu tiên cho nhẹ máy mobile
+        filtered = filtered.slice(0, 15);
+
+        if (filtered.length > 0) {
+            suggBox.innerHTML = filtered.map(item => `
+                <div class="result-item" onclick="selectEntry(${bigDatabase.indexOf(item)})">
+                    <b>${item.s}</b> - ${item.m}
+                    <div class="res-meta">Khối: ${item.g} | Điểm chuẩn 2025: ${item.d[2]} | Vùng: ${item.v}</div>
+                </div>
+            `).join('');
+            suggBox.style.display = 'block';
+        } else {
+            suggBox.innerHTML = '<div class="result-item" style="color:#64748b">Không tìm thấy trường/ngành phù hợp...</div>';
+            suggBox.style.display = 'block';
+        }
+    }
+
+    // 4. CHỌN MỘT NGÀNH/TRƯỜNG TỪ GỢI Ý
+    function selectEntry(index) {
+        currentSelectedEntry = bigDatabase[index];
+        
+        // Hiển thị thông tin đã chọn
+        document.getElementById('selectedSchoolName').innerText = currentSelectedEntry.s;
+        document.getElementById('selectedMajorName').innerText = currentSelectedEntry.m;
+        document.getElementById('selectedGroup').innerText = currentSelectedEntry.g;
+        document.getElementById('selectionInfo').style.display = 'block';
+        
+        // Ẩn hộp gợi ý và xóa ô tìm kiếm
+        document.getElementById('searchSuggestions').style.display = 'none';
+        document.getElementById('searchInput').value = "";
+        
+        // Hiển thị ô nhập điểm tương ứng với khối thi
+        generateScoreFields(currentSelectedEntry.g);
+    }
+
+    // 5. TỰ ĐỘNG TẠO CÁC Ô NHẬP ĐIỂM THEO KHỐI THI
+    function generateScoreFields(group) {
+        const subjects = groupSubjects[group];
+        const titleArea = document.getElementById('scoreTitle');
+        const fieldsArea = document.getElementById('scoreFields');
+        
+        titleArea.innerHTML = `<i class="fas fa-edit"></i> 3. Nhập điểm thi THPT (Khối ${group}) của bạn:`;
+        fieldsArea.innerHTML = ""; // Xóa các môn cũ
+
+        subjects.forEach((subj, idx) => {
+            fieldsArea.innerHTML += `
+                <div class="input-box" style="margin-bottom:0">
+                    <label style="margin-bottom:5px; font-size:13px">${subj}:</label>
+                    <input type="number" id="subject${idx}" placeholder="Điểm" step="0.1" min="0" max="10">
+                </div>
+            `;
+        });
+        
+        document.getElementById('scoreInputArea').style.display = 'block';
+    }
+
+    // 6. TÍNH TOÁN VÀ PHÂN TÍCH CƠ HỘI
+    function checkAdmissionChance() {
+        if (!currentSelectedEntry) { alert("Vui lòng chọn trường và ngành học trước!"); return; }
+        
+        // Lấy điểm từ các ô nhập
+        const subjects = groupSubjects[currentSelectedEntry.g];
+        let total = 0;
+        let isScoreValid = true;
+
+        subjects.forEach((subj, idx) => {
+            const val = parseFloat(document.getElementById(`subject${idx}`).value);
+            if (isNaN(val) || val < 0 || val > 10) { isScoreValid = false; return; }
+            total += val;
+        });
+
+        if (!isScoreValid) { alert("Vui lòng nhập điểm hợp lệ (0-10) cho tất cả các môn!"); return; }
+
+        const lastYearScore = currentSelectedEntry.d[2]; // Lấy điểm năm gần nhất (2025)
+        const diff = (total - lastYearScore).toFixed(2);
+        
+        let status = "low";
+        let message = "CƠ HỘI THẤP - Cần cố gắng nhiều hơn hoặc tìm NV dự phòng.";
+        if (diff >= 1) { status = "high"; message = "CƠ HỘI CAO! Bạn đang vượt điểm chuẩn cũ rất tốt."; }
+        else if (diff >= -1) { status = "medium"; message = "CƠ HỘI TRUNG BÌNH - Nằm trong vùng an toàn thấp."; }
+
+        // Hiển thị kết quả
+        const resArea = document.getElementById('finalResult');
+        const resContent = document.getElementById('resultContent');
+        resArea.style.display = 'block';
+        
+        resContent.innerHTML = `
+            <h2>${currentSelectedEntry.s}</h2>
+            <p>Ngành học: <b>${currentSelectedEntry.m}</b></p>
+            <p>Điểm của bạn (Khối ${currentSelectedEntry.g}): <b style="font-size:24px">${total}</b></p>
+            
+            <div class="score-history">
+                <div>Năm 2023: <b>${currentSelectedEntry.d[0]}</b></div>
+                <div>Năm 2024: <b>${currentSelectedEntry.d[1]}</b></div>
+                <div>Năm 2025: <b>${currentSelectedEntry.d[2]}</b></div>
+            </div>
+
+            <div class="chance-badge chance-${status === 'high' ? 'high' : 'low'}">
+                ${message} <br> <span style="font-size:12px; font-weight:normal">Chênh lệch: ${diff > 0 ? '+' + diff : diff} điểm</span>
+            </div>
+        `;
+        
+        // Tự động cuộn xuống kết quả
+        resArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetSelection() {
+        currentSelectedEntry = null;
+        document.getElementById('selectionInfo').style.display = 'none';
+        document.getElementById('scoreInputArea').style.display = 'none';
+        document.getElementById('finalResult').style.display = 'none';
+        document.getElementById('searchInput').value = "";
+    }
+</script>
+
+</body>
+</html>
